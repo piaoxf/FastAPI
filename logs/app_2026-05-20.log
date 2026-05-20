@@ -1,0 +1,498 @@
+2026-05-20 23:46:00.703 | INFO     | app.main:lifespan:21 - Starting FastAPI Enterprise (dev env)
+2026-05-20 23:46:26.823 | INFO     | app.middlewares:dispatch:26 - GET /，文档 -> 404 0.30ms [rid=b0ba7b3196994de78db9a5c2bd0c41d9]
+2026-05-20 23:46:26.885 | INFO     | app.middlewares:dispatch:26 - GET /favicon.ico -> 404 0.25ms [rid=9f2cbdebfa4149f1ac3cf405a77f2a0d]
+2026-05-20 23:46:33.970 | INFO     | app.middlewares:dispatch:26 - GET /docs。 -> 404 0.19ms [rid=1629981ae4704d31bf41d83c279c93af]
+2026-05-20 23:46:38.978 | ERROR    | app.middlewares:dispatch:21 - request failed
+Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               │     │   └ 348
+               │     └ 3
+               └ <function _main at 0x000002158B4DFE20>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+           │    │          └ 348
+           │    └ <function BaseProcess._bootstrap at 0x000002158B1EB920>
+           └ <SpawnProcess name='SpawnProcess-1' parent=12000 started>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\process.py", line 313, in _bootstrap
+    self.run()
+    │    └ <function BaseProcess.run at 0x000002158B1EAE80>
+    └ <SpawnProcess name='SpawnProcess-1' parent=12000 started>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {'config': <uvicorn.config.Config object at 0x000002158D793E00>, 'target': <bound method Server.run of <uvicorn.server.Server...
+    │    │        │    │        └ <SpawnProcess name='SpawnProcess-1' parent=12000 started>
+    │    │        │    └ ()
+    │    │        └ <SpawnProcess name='SpawnProcess-1' parent=12000 started>
+    │    └ <function subprocess_started at 0x000002158D72F9C0>
+    └ <SpawnProcess name='SpawnProcess-1' parent=12000 started>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+    │              └ [<socket.socket fd=608, family=2, type=1, proto=6, laddr=('127.0.0.1', 8000)>]
+    └ <bound method Server.run of <uvicorn.server.Server object at 0x000002158D88C050>>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+           │           │    │             │                      │    │      └ <function Config.get_loop_factory at 0x000002158D6F0360>
+           │           │    │             │                      │    └ <uvicorn.config.Config object at 0x000002158D793E00>
+           │           │    │             │                      └ <uvicorn.server.Server object at 0x000002158D88C050>
+           │           │    │             └ [<socket.socket fd=608, family=2, type=1, proto=6, laddr=('127.0.0.1', 8000)>]
+           │           │    └ <function Server.serve at 0x000002158D72EC00>
+           │           └ <uvicorn.server.Server object at 0x000002158D88C050>
+           └ <function run at 0x000002158CF97420>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           │      │   └ <coroutine object Server.serve at 0x000002158D857140>
+           │      └ <function Runner.run at 0x000002158D419940>
+           └ <asyncio.runners.Runner object at 0x000002158D88CC20>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<Server.serve() running at C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\uvico...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x000002158D4174C0>
+           │    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x000002158D88CC20>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+    │    └ <function BaseEventLoop.run_forever at 0x000002158D417420>
+    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x000002158D419260>
+    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x000002158CF5C0E0>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000021590D6C850>()>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000021590D6C850>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000021590D6C850>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000021590D6C850>()>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 421, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+                   └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x0000021590C16E40>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 56, in __call__
+    return await self.app(scope, receive, send)
+                 │    │   │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x0000021590...
+                 │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x0000021...
+                 │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+                 │    └ <fastapi.applications.FastAPI object at 0x0000021590C16660>
+                 └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x0000021590C16E40>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\fastapi\applications.py", line 1159, in __call__
+    await super().__call__(scope, receive, send)
+                           │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x0000021590...
+                           │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x0000021...
+                           └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x0000021590...
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x0000021...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x0000021590C17A10>
+          └ <fastapi.applications.FastAPI object at 0x0000021590C16660>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+          │    │   │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x0000021590CBBF60>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x0000021...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <app.middlewares.RequestContextMiddleware object at 0x0000021590C178C0>
+          └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x0000021590C17A10>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\middleware\base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+                     │    │             │        └ <function BaseHTTPMiddleware.__call__.<locals>.call_next at 0x0000021590D10220>
+                     │    │             └ <starlette.middleware.base._CachedRequest object at 0x0000021590CC2B10>
+                     │    └ <bound method RequestContextMiddleware.dispatch of <app.middlewares.RequestContextMiddleware object at 0x0000021590C178C0>>
+                     └ <app.middlewares.RequestContextMiddleware object at 0x0000021590C178C0>
+
+> File "C:\Users\pxf23\source\repos\FastAPI\app\middlewares.py", line 19, in dispatch
+    response = await call_next(request)
+                     │         └ <starlette.middleware.base._CachedRequest object at 0x0000021590CC2B10>
+                     └ <function BaseHTTPMiddleware.__call__.<locals>.call_next at 0x0000021590D10220>
+
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\middleware\base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+          │            │       │            │       └ <attribute '__context__' of 'BaseException' objects>
+          │            │       │            └ TypeError("unhashable type: 'dict'")
+          │            │       └ <attribute '__cause__' of 'BaseException' objects>
+          │            └ TypeError("unhashable type: 'dict'")
+          └ TypeError("unhashable type: 'dict'")
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+          │    │   │      │                      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.send_no_error at 0x0000021590D665C0>
+          │    │   │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590D66980>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <starlette.middleware.cors.CORSMiddleware object at 0x0000021590C17770>
+          └ <app.middlewares.RequestContextMiddleware object at 0x0000021590C178C0>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\middleware\cors.py", line 88, in __call__
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.send_no_error at 0x0000021590D665C0>
+          │    │   │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590D66980>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x0000021590C17620>
+          └ <starlette.middleware.cors.CORSMiddleware object at 0x0000021590C17770>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+          │                            │    │    │     │      │        └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.send_no_error at 0x0000021590D665C0>
+          │                            │    │    │     │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590D66980>
+          │                            │    │    │     └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │                            │    │    └ <starlette.requests.Request object at 0x0000021590D44E90>
+          │                            │    └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x0000021590C174D0>
+          │                            └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x0000021590C17620>
+          └ <function wrap_app_handling_exceptions at 0x000002158E7F6C00>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000021590D66A20>
+          │   │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590D66980>
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x0000021590C174D0>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000021590D66A20>
+          │    │   │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590D66980>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <fastapi.routing.APIRouter object at 0x0000021590C3CE20>
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x0000021590C174D0>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000021590D66A20>
+          │    │                │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590D66980>
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <bound method Router.app of <fastapi.routing.APIRouter object at 0x0000021590C3CE20>>
+          └ <fastapi.routing.APIRouter object at 0x0000021590C3CE20>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+          │     │      │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000021590D66A20>
+          │     │      │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590D66980>
+          │     │      └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │     └ <function Route.handle at 0x000002158E824360>
+          └ APIRoute(path='/', name='index', methods=['GET'])
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000021590D66A20>
+          │    │   │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590D66980>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <function request_response.<locals>.app at 0x0000021590CB8900>
+          └ APIRoute(path='/', name='index', methods=['GET'])
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\fastapi\routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+          │                            │    │        │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000021590D66A20>
+          │                            │    │        │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590D66980>
+          │                            │    │        └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │                            │    └ <starlette.requests.Request object at 0x0000021590D45220>
+          │                            └ <function request_response.<locals>.app.<locals>.app at 0x0000021590D668E0>
+          └ <function wrap_app_handling_exceptions at 0x000002158E7F6C00>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000021590D66AC0>
+          │   │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590D66980>
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          └ <function request_response.<locals>.app.<locals>.app at 0x0000021590D668E0>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\fastapi\routing.py", line 120, in app
+    response = await f(request)
+                     │ └ <starlette.requests.Request object at 0x0000021590D45220>
+                     └ <function get_request_handler.<locals>.app at 0x0000021590CB89A0>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\fastapi\routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                         └ <function run_endpoint_function at 0x000002158E826340>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+                 │         │      └ {'request': <starlette.requests.Request object at 0x0000021590D45220>}
+                 │         └ <function index at 0x0000021590B26DE0>
+                 └ Dependant(path_params=[], query_params=[], header_params=[], cookie_params=[], body_params=[], dependencies=[], name=None, ca...
+
+  File "C:\Users\pxf23\source\repos\FastAPI\app\web\routes.py", line 11, in index
+    return templates.TemplateResponse(
+           │         └ <function Jinja2Templates.TemplateResponse at 0x0000021590CA76A0>
+           └ <starlette.templating.Jinja2Templates object at 0x0000021590ABA120>
+
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\templating.py", line 148, in TemplateResponse
+    template = self.get_template(name)
+               │    │            └ {'request': <starlette.requests.Request object at 0x0000021590D45220>, 'title': '首页'}
+               │    └ <function Jinja2Templates.get_template at 0x0000021590CA7600>
+               └ <starlette.templating.Jinja2Templates object at 0x0000021590ABA120>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\templating.py", line 115, in get_template
+    return self.env.get_template(name)
+           │    │   │            └ {'request': <starlette.requests.Request object at 0x0000021590D45220>, 'title': '首页'}
+           │    │   └ <function Environment.get_template at 0x0000021590CA4680>
+           │    └ <jinja2.environment.Environment object at 0x0000021590C16510>
+           └ <starlette.templating.Jinja2Templates object at 0x0000021590ABA120>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           │    │              │     └ None
+           │    │              └ {'request': <starlette.requests.Request object at 0x0000021590D45220>, 'title': '首页'}
+           │    └ <function Environment._load_template at 0x0000021590CA45E0>
+           └ <jinja2.environment.Environment object at 0x0000021590C16510>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\jinja2\environment.py", line 964, in _load_template
+    template = self.cache.get(cache_key)
+               │    │     │   └ (<weakref at 0x0000021590D4FFB0; to 'jinja2.loaders.FileSystemLoader' at 0x0000021590ABB620>, {'request': <starlette.requests...
+               │    │     └ <function LRUCache.get at 0x0000021590BD1580>
+               │    └ <LRUCache {}>
+               └ <jinja2.environment.Environment object at 0x0000021590C16510>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\jinja2\utils.py", line 477, in get
+    return self[key]
+           │    └ (<weakref at 0x0000021590D4FFB0; to 'jinja2.loaders.FileSystemLoader' at 0x0000021590ABB620>, {'request': <starlette.requests...
+           └ <LRUCache {}>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\jinja2\utils.py", line 515, in __getitem__
+    rv = self._mapping[key]
+         │    │        └ (<weakref at 0x0000021590D4FFB0; to 'jinja2.loaders.FileSystemLoader' at 0x0000021590ABB620>, {'request': <starlette.requests...
+         │    └ {}
+         └ <LRUCache {}>
+
+TypeError: unhashable type: 'dict'
+2026-05-20 23:46:51.581 | ERROR    | app.middlewares:dispatch:21 - request failed
+Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               │     │   └ 348
+               │     └ 3
+               └ <function _main at 0x000002158B4DFE20>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+           │    │          └ 348
+           │    └ <function BaseProcess._bootstrap at 0x000002158B1EB920>
+           └ <SpawnProcess name='SpawnProcess-1' parent=12000 started>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\process.py", line 313, in _bootstrap
+    self.run()
+    │    └ <function BaseProcess.run at 0x000002158B1EAE80>
+    └ <SpawnProcess name='SpawnProcess-1' parent=12000 started>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {'config': <uvicorn.config.Config object at 0x000002158D793E00>, 'target': <bound method Server.run of <uvicorn.server.Server...
+    │    │        │    │        └ <SpawnProcess name='SpawnProcess-1' parent=12000 started>
+    │    │        │    └ ()
+    │    │        └ <SpawnProcess name='SpawnProcess-1' parent=12000 started>
+    │    └ <function subprocess_started at 0x000002158D72F9C0>
+    └ <SpawnProcess name='SpawnProcess-1' parent=12000 started>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+    │              └ [<socket.socket fd=608, family=2, type=1, proto=6, laddr=('127.0.0.1', 8000)>]
+    └ <bound method Server.run of <uvicorn.server.Server object at 0x000002158D88C050>>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+           │           │    │             │                      │    │      └ <function Config.get_loop_factory at 0x000002158D6F0360>
+           │           │    │             │                      │    └ <uvicorn.config.Config object at 0x000002158D793E00>
+           │           │    │             │                      └ <uvicorn.server.Server object at 0x000002158D88C050>
+           │           │    │             └ [<socket.socket fd=608, family=2, type=1, proto=6, laddr=('127.0.0.1', 8000)>]
+           │           │    └ <function Server.serve at 0x000002158D72EC00>
+           │           └ <uvicorn.server.Server object at 0x000002158D88C050>
+           └ <function run at 0x000002158CF97420>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           │      │   └ <coroutine object Server.serve at 0x000002158D857140>
+           │      └ <function Runner.run at 0x000002158D419940>
+           └ <asyncio.runners.Runner object at 0x000002158D88CC20>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<Server.serve() running at C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\uvico...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x000002158D4174C0>
+           │    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x000002158D88CC20>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+    │    └ <function BaseEventLoop.run_forever at 0x000002158D417420>
+    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x000002158D419260>
+    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 2050, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x000002158CF5C0E0>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000021590D6E380>()>
+  File "C:\Users\pxf23\AppData\Local\Programs\Python\Python313\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000021590D6E380>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000021590D6E380>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000021590D6E380>()>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 421, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+                   └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x0000021590C16E40>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 56, in __call__
+    return await self.app(scope, receive, send)
+                 │    │   │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x0000021590...
+                 │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x0000021...
+                 │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+                 │    └ <fastapi.applications.FastAPI object at 0x0000021590C16660>
+                 └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x0000021590C16E40>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\fastapi\applications.py", line 1159, in __call__
+    await super().__call__(scope, receive, send)
+                           │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x0000021590...
+                           │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x0000021...
+                           └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x0000021590...
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x0000021...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x0000021590C17A10>
+          └ <fastapi.applications.FastAPI object at 0x0000021590C16660>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+          │    │   │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x0000021590D66840>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x0000021...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <app.middlewares.RequestContextMiddleware object at 0x0000021590C178C0>
+          └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x0000021590C17A10>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\middleware\base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+                     │    │             │        └ <function BaseHTTPMiddleware.__call__.<locals>.call_next at 0x0000021590D66D40>
+                     │    │             └ <starlette.middleware.base._CachedRequest object at 0x0000021590D45E00>
+                     │    └ <bound method RequestContextMiddleware.dispatch of <app.middlewares.RequestContextMiddleware object at 0x0000021590C178C0>>
+                     └ <app.middlewares.RequestContextMiddleware object at 0x0000021590C178C0>
+
+> File "C:\Users\pxf23\source\repos\FastAPI\app\middlewares.py", line 19, in dispatch
+    response = await call_next(request)
+                     │         └ <starlette.middleware.base._CachedRequest object at 0x0000021590D45E00>
+                     └ <function BaseHTTPMiddleware.__call__.<locals>.call_next at 0x0000021590D66D40>
+
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\middleware\base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+          │            │       │            │       └ <attribute '__context__' of 'BaseException' objects>
+          │            │       │            └ TypeError("unhashable type: 'dict'")
+          │            │       └ <attribute '__cause__' of 'BaseException' objects>
+          │            └ TypeError("unhashable type: 'dict'")
+          └ TypeError("unhashable type: 'dict'")
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+          │    │   │      │                      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.send_no_error at 0x0000021590DC6B60>
+          │    │   │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590DC6E80>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <starlette.middleware.cors.CORSMiddleware object at 0x0000021590C17770>
+          └ <app.middlewares.RequestContextMiddleware object at 0x0000021590C178C0>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\middleware\cors.py", line 88, in __call__
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.send_no_error at 0x0000021590DC6B60>
+          │    │   │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590DC6E80>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x0000021590C17620>
+          └ <starlette.middleware.cors.CORSMiddleware object at 0x0000021590C17770>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+          │                            │    │    │     │      │        └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.send_no_error at 0x0000021590DC6B60>
+          │                            │    │    │     │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590DC6E80>
+          │                            │    │    │     └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │                            │    │    └ <starlette.requests.Request object at 0x0000021590D26250>
+          │                            │    └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x0000021590C174D0>
+          │                            └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x0000021590C17620>
+          └ <function wrap_app_handling_exceptions at 0x000002158E7F6C00>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000021590DC6FC0>
+          │   │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590DC6E80>
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x0000021590C174D0>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000021590DC6FC0>
+          │    │   │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590DC6E80>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <fastapi.routing.APIRouter object at 0x0000021590C3CE20>
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x0000021590C174D0>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000021590DC6FC0>
+          │    │                │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590DC6E80>
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <bound method Router.app of <fastapi.routing.APIRouter object at 0x0000021590C3CE20>>
+          └ <fastapi.routing.APIRouter object at 0x0000021590C3CE20>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+          │     │      │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000021590DC6FC0>
+          │     │      │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590DC6E80>
+          │     │      └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │     └ <function Route.handle at 0x000002158E824360>
+          └ APIRoute(path='/', name='index', methods=['GET'])
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000021590DC6FC0>
+          │    │   │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590DC6E80>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <function request_response.<locals>.app at 0x0000021590CB8900>
+          └ APIRoute(path='/', name='index', methods=['GET'])
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\fastapi\routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+          │                            │    │        │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000021590DC6FC0>
+          │                            │    │        │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590DC6E80>
+          │                            │    │        └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │                            │    └ <starlette.requests.Request object at 0x0000021590D26690>
+          │                            └ <function request_response.<locals>.app.<locals>.app at 0x0000021590DC6F20>
+          └ <function wrap_app_handling_exceptions at 0x000002158E7F6C00>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000021590DC7060>
+          │   │      └ <function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x0000021590DC6E80>
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          └ <function request_response.<locals>.app.<locals>.app at 0x0000021590DC6F20>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\fastapi\routing.py", line 120, in app
+    response = await f(request)
+                     │ └ <starlette.requests.Request object at 0x0000021590D26690>
+                     └ <function get_request_handler.<locals>.app at 0x0000021590CB89A0>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\fastapi\routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                         └ <function run_endpoint_function at 0x000002158E826340>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\fastapi\routing.py", line 328, in run_endpoint_function
+    return await dependant.call(**values)
+                 │         │      └ {'request': <starlette.requests.Request object at 0x0000021590D26690>}
+                 │         └ <function index at 0x0000021590B26DE0>
+                 └ Dependant(path_params=[], query_params=[], header_params=[], cookie_params=[], body_params=[], dependencies=[], name=None, ca...
+
+  File "C:\Users\pxf23\source\repos\FastAPI\app\web\routes.py", line 11, in index
+    return templates.TemplateResponse(
+           │         └ <function Jinja2Templates.TemplateResponse at 0x0000021590CA76A0>
+           └ <starlette.templating.Jinja2Templates object at 0x0000021590ABA120>
+
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\templating.py", line 148, in TemplateResponse
+    template = self.get_template(name)
+               │    │            └ {'request': <starlette.requests.Request object at 0x0000021590D26690>, 'title': '首页'}
+               │    └ <function Jinja2Templates.get_template at 0x0000021590CA7600>
+               └ <starlette.templating.Jinja2Templates object at 0x0000021590ABA120>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\starlette\templating.py", line 115, in get_template
+    return self.env.get_template(name)
+           │    │   │            └ {'request': <starlette.requests.Request object at 0x0000021590D26690>, 'title': '首页'}
+           │    │   └ <function Environment.get_template at 0x0000021590CA4680>
+           │    └ <jinja2.environment.Environment object at 0x0000021590C16510>
+           └ <starlette.templating.Jinja2Templates object at 0x0000021590ABA120>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           │    │              │     └ None
+           │    │              └ {'request': <starlette.requests.Request object at 0x0000021590D26690>, 'title': '首页'}
+           │    └ <function Environment._load_template at 0x0000021590CA45E0>
+           └ <jinja2.environment.Environment object at 0x0000021590C16510>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\jinja2\environment.py", line 964, in _load_template
+    template = self.cache.get(cache_key)
+               │    │     │   └ (<weakref at 0x0000021590D4FFB0; to 'jinja2.loaders.FileSystemLoader' at 0x0000021590ABB620>, {'request': <starlette.requests...
+               │    │     └ <function LRUCache.get at 0x0000021590BD1580>
+               │    └ <LRUCache {}>
+               └ <jinja2.environment.Environment object at 0x0000021590C16510>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\jinja2\utils.py", line 477, in get
+    return self[key]
+           │    └ (<weakref at 0x0000021590D4FFB0; to 'jinja2.loaders.FileSystemLoader' at 0x0000021590ABB620>, {'request': <starlette.requests...
+           └ <LRUCache {}>
+  File "C:\Users\pxf23\source\repos\FastAPI\.venv\Lib\site-packages\jinja2\utils.py", line 515, in __getitem__
+    rv = self._mapping[key]
+         │    │        └ (<weakref at 0x0000021590D4FFB0; to 'jinja2.loaders.FileSystemLoader' at 0x0000021590ABB620>, {'request': <starlette.requests...
+         │    └ {}
+         └ <LRUCache {}>
+
+TypeError: unhashable type: 'dict'
+2026-05-20 23:48:29.069 | INFO     | app.middlewares:dispatch:26 - GET /docs。 -> 404 0.31ms [rid=9f15ad6ce8a244f99266c7030b4fc1da]
+2026-05-20 23:48:31.863 | INFO     | app.middlewares:dispatch:26 - GET /docs -> 200 0.26ms [rid=e7d0103e1d0141cda7c4995a09b0a3fd]
+2026-05-20 23:48:32.445 | INFO     | app.middlewares:dispatch:26 - GET /openapi.json -> 200 17.42ms [rid=4323d885ffb64c10b56f69974d1e7885]
+2026-05-20 23:48:39.787 | INFO     | app.middlewares:dispatch:26 - GET /api/v1/health -> 200 0.72ms [rid=9d0dc566c0a24bbc98380ae3235a6b44]
